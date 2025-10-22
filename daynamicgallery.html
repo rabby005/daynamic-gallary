@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dance Album</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .menu-item {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .menu-item:hover {
+            color: #4a0000;
+        }
+        .sub-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .sub-menu.active {
+            max-height: 300px;
+        }
+        .sub-item {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .sub-item:hover {
+            color: #4a0000;
+            text-decoration: underline;
+        }
+        .sub-item.active {
+            color: #4a0000;
+            font-weight: 600;
+        }
+        .rotate-90 {
+            transform: rotate(90deg);
+            transition: transform 0.3s;
+        }
+        .image-container {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .image-container:hover {
+            transform: scale(1.02);
+        }
+        .image-container img {
+            border-radius: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-[#f57a2a] min-h-screen flex flex-col items-center p-0">
+    <h1 class="text-black text-3xl font-bold my-6 text-center px-6">
+        We just love dancing!
+    </h1>
+    
+    <div class="flex flex-col md:flex-row md:items-start md:justify-center gap-6 w-full max-w-[1280px] px-6">
+        <!-- Left Menu -->
+        <div class="text-black max-w-xs md:max-w-[280px]">
+            <h2 class="font-bold text-lg mb-3">
+                Photo/Video Album
+            </h2>
+            <ul class="space-y-2 text-base">
+                <!-- Socials -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="socials">
+                        <span class="arrow inline-block">+</span>
+                        <span>Socials</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item active" data-category="socials" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="socials" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="socials" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="socials" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="socials" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="socials" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Congress -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="congress">
+                        <span class="arrow inline-block">+</span>
+                        <span>Congress/Dance Experience</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="congress" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="congress" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="congress" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="congress" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="congress" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="congress" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Workshops -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="workshops">
+                        <span class="arrow inline-block">+</span>
+                        <span>Workshops</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="workshops" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="workshops" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="workshops" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="workshops" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="workshops" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="workshops" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Sessions -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="sessions">
+                        <span class="arrow inline-block">+</span>
+                        <span>Sessions</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="sessions" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="sessions" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="sessions" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="sessions" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="sessions" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="sessions" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Private Classes -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="private">
+                        <span class="arrow inline-block">+</span>
+                        <span>Private Classes</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="private" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="private" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="private" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="private" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="private" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="private" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Group Classes -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="group">
+                        <span class="arrow inline-block">+</span>
+                        <span>Group Classes</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="group" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="group" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="group" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="group" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="group" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="group" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Taxi Dancers -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="taxi">
+                        <span class="arrow inline-block">+</span>
+                        <span>Taxi Dancers</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="taxi" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="taxi" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="taxi" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="taxi" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="taxi" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="taxi" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+                
+                <!-- Video Clips -->
+                <li>
+                    <div class="menu-item font-semibold flex items-center gap-1" data-category="clips">
+                        <span class="arrow inline-block">+</span>
+                        <span>Video Clips</span>
+                    </div>
+                    <ul class="sub-menu ml-5 mt-1 space-y-1">
+                        <li class="sub-item" data-category="clips" data-year="flyers">• Flyers</li>
+                        <li class="sub-item" data-category="clips" data-year="2017">• 2017</li>
+                        <li class="sub-item" data-category="clips" data-year="2018">• 2018</li>
+                        <li class="sub-item" data-category="clips" data-year="2019">• 2019</li>
+                        <li class="sub-item" data-category="clips" data-year="2020">• 2020</li>
+                        <li class="sub-item" data-category="clips" data-year="2025">• 2025</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Right Content Area -->
+        <div class="max-w-[700px] w-full">
+            <div class="border-2 border-black p-3 rounded-lg">
+                <div id="gallery" class="grid grid-cols-1 gap-4">
+                    <!-- Initial content -->
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700&h=400&fit=crop" 
+                             alt="Salsa Social Dancing Nights" 
+                             class="w-full h-auto">
+                    </div>
+                </div>
+                <p id="breadcrumb" class="text-black mt-3 text-base font-semibold">
+                    + Socials - Flyers
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for enlarged images -->
+    <div id="modal" class="modal">
+        <span class="absolute top-4 right-8 text-white text-5xl cursor-pointer hover:text-[#f57a2a]" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Enlarged view">
+    </div>
+
+    <script>
+        // Content data for different categories
+        const contentData = {
+            socials: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700&h=400&fit=crop', alt: 'Salsa Social Dancing Nights' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=700&h=400&fit=crop', alt: '2017 Salsa Festival' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=700&h=400&fit=crop', alt: '2018 Social Dance Night' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1445384763658-0400939829cd?w=700&h=400&fit=crop', alt: '2019 Dance Party' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&h=400&fit=crop', alt: '2020 Virtual Dance Session' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=700&h=400&fit=crop', alt: '2025 Dance Social' }
+                ]
+            },
+            congress: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&h=400&fit=crop', alt: 'Dance Congress 2023' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1504455583697-3a9b04be6397?w=700&h=400&fit=crop', alt: '2017 Congress Performance' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700&h=400&fit=crop', alt: '2018 Dance Congress' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&h=400&fit=crop', alt: '2019 International Congress' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&h=400&fit=crop', alt: '2020 Virtual Congress' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1504455583697-3a9b04be6397?w=700&h=400&fit=crop', alt: '2025 Dance Congress' }
+                ]
+            },
+            workshops: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=700&h=400&fit=crop', alt: 'Workshop Flyer 1' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?w=700&h=400&fit=crop', alt: '2017 Bachata Workshop' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=700&h=400&fit=crop', alt: '2018 Salsa Workshop' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1504455583697-3a9b04be6397?w=700&h=400&fit=crop', alt: '2019 Dance Workshop' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1545128485-c400e7702796?w=700&h=400&fit=crop', alt: '2020 Online Workshop' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?w=700&h=400&fit=crop', alt: '2025 Advanced Workshop' }
+                ]
+            },
+            sessions: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1522158637959-30385a09e0da?w=700&h=400&fit=crop', alt: 'Practice Sessions' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=700&h=400&fit=crop', alt: '2017 Practice Session' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=700&h=400&fit=crop', alt: '2018 Dance Session' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?w=700&h=400&fit=crop', alt: '2019 Training Session' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&h=400&fit=crop', alt: '2020 Practice Session' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=700&h=400&fit=crop', alt: '2025 Dance Session' }
+                ]
+            },
+            private: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=700&h=400&fit=crop', alt: 'Private Class Info' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=700&h=400&fit=crop', alt: '2017 Private Lessons' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?w=700&h=400&fit=crop', alt: '2018 One-on-One Class' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&h=400&fit=crop', alt: '2019 Private Session' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=700&h=400&fit=crop', alt: '2020 Private Training' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1520095972714-909e91b038e5?w=700&h=400&fit=crop', alt: '2025 Private Dance Class' }
+                ]
+            },
+            group: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?w=700&h=400&fit=crop', alt: 'Group Classes Flyer' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=700&h=400&fit=crop', alt: '2017 Group Class' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1545128485-c400e7702796?w=700&h=400&fit=crop', alt: '2018 Group Session' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=700&h=400&fit=crop', alt: '2019 Group Dance' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&h=400&fit=crop', alt: '2020 Group Workshop' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&h=400&fit=crop', alt: '2025 Group Training' }
+                ]
+            },
+            taxi: {
+                flyers: [
+                    { src: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700&h=400&fit=crop', alt: 'Taxi Dancers Info' }
+                ],
+                '2017': [
+                    { src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&h=400&fit=crop', alt: '2017 Taxi Dancers' }
+                ],
+                '2018': [
+                    { src: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?w=700&h=400&fit=crop', alt: '2018 Partner Dancing' }
+                ],
+                '2019': [
+                    { src: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=700&h=400&fit=crop', alt: '2019 Taxi Dance Service' }
+                ],
+                '2020': [
+                    { src: 'https://images.unsplash.com/photo-1522158637959-30385a09e0da?w=700&h=400&fit=crop', alt: '2020 Dance Partners' }
+                ],
+                '2025': [
+                    { src: 'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=700&h=400&fit=crop', alt: '2025 Taxi Dancers' }
+                ]
+            },
+            clips: {
+                flyers: [
+                    { src: 'https://kkz.jhy.mybluehost.me/website_4827cd09/wp-content/uploads/2025/10/1112407_Gen_z_Millenial_3840x2160-4.mp4', alt: 'Dance Promo Video', isVideo: true }
+                ],
+                '2017': [
+                    { src: 'https://www.youtube.com/embed/kJQP7kiw5Fk', alt: '2017 Salsa Performance', isVideo: true },
+                    { src: 'https://www.youtube.com/embed/2vjPBrBU-TM', alt: '2017 Bachata Dance', isVideo: true }
+                ],
+                '2018': [
+                    { src: 'https://www.youtube.com/embed/09R8_2nJtjg', alt: '2018 Dance Showcase', isVideo: true },
+                    { src: 'https://www.youtube.com/embed/IcrbM1l_BoI', alt: '2018 Latin Dance', isVideo: true }
+                ],
+                '2019': [
+                    { src: 'https://www.youtube.com/embed/hPzNl6NKAG0', alt: '2019 Dance Tutorial', isVideo: true },
+                    { src: 'https://www.youtube.com/embed/EgT_us6AsDg', alt: '2019 Performance', isVideo: true }
+                ],
+                '2020': [
+                    { src: 'https://www.youtube.com/embed/YykjpeuMNEk', alt: '2020 Online Dance Class', isVideo: true },
+                    { src: 'https://www.youtube.com/embed/Qg0cXk9p1Hw', alt: '2020 Virtual Performance', isVideo: true }
+                ],
+                '2025': [
+                    { src: 'https://www.youtube.com/embed/3JZ_D3ELwOQ', alt: '2025 Dance Collection', isVideo: true },
+                    { src: 'https://www.youtube.com/embed/LXb3EKWsInQ', alt: '2025 Modern Dance', isVideo: true }
+                ]
+            }
+        };
+
+        const categoryNames = {
+            socials: 'Socials',
+            congress: 'Congress/Dance Experience',
+            workshops: 'Workshops',
+            sessions: 'Sessions',
+            private: 'Private Classes',
+            group: 'Group Classes',
+            taxi: 'Taxi Dancers',
+            clips: 'Video Clips'
+        };
+
+        // Toggle menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const subMenu = this.nextElementSibling;
+                const arrow = this.querySelector('.arrow');
+                const isActive = subMenu.classList.contains('active');
+                
+                // Close all other menus
+                document.querySelectorAll('.sub-menu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+                document.querySelectorAll('.arrow').forEach(arr => {
+                    arr.classList.remove('rotate-90');
+                    arr.textContent = '+';
+                });
+                
+                // Toggle current menu
+                if (!isActive) {
+                    subMenu.classList.add('active');
+                    arrow.classList.add('rotate-90');
+                    arrow.textContent = '-';
+                }
+            });
+        });
+
+        // Handle sub-item clicks
+        document.querySelectorAll('.sub-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Remove active from all sub-items
+                document.querySelectorAll('.sub-item').forEach(i => i.classList.remove('active'));
+                
+                // Add active to clicked item
+                this.classList.add('active');
+                
+                // Get category and year
+                const category = this.dataset.category;
+                const year = this.dataset.year;
+                
+                // Update content
+                updateContent(category, year);
+            });
+        });
+
+        function updateContent(category, year) {
+            const gallery = document.getElementById('gallery');
+            const breadcrumb = document.getElementById('breadcrumb');
+            const images = contentData[category][year];
+            
+            // Update breadcrumb
+            breadcrumb.textContent = `+ ${categoryNames[category]} - ${year === 'flyers' ? 'Flyers' : year}`;
+            
+            // Clear gallery
+            gallery.innerHTML = '';
+            
+            if (images.length > 0) {
+                images.forEach(img => {
+                    const div = document.createElement('div');
+                    div.className = 'image-container';
+                    
+                    if (img.isVideo) {
+                        div.innerHTML = `
+                            <div class="relative" style="padding-bottom: 56.25%; height: 0;">
+                                <iframe src="${img.src}" 
+                                        title="${img.alt}" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen
+                                        class="absolute top-0 left-0 w-full h-full rounded-lg"></iframe>
+                            </div>
+                        `;
+                        div.onclick = null;
+                    } else {
+                        div.innerHTML = `<img src="${img.src}" alt="${img.alt}" class="w-full h-auto">`;
+                        div.onclick = () => openModal(img.src);
+                    }
+                    
+                    gallery.appendChild(div);
+                });
+            } else {
+                gallery.innerHTML = '<p class="text-gray-500 text-center py-8">No images available for this category yet.</p>';
+            }
+        }
+
+        function openModal(src) {
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('modalImage').src = src;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize - open Socials by default
+        document.querySelector('.menu-item[data-category="socials"]').click();
+    </script>
+</body>
+</html>
